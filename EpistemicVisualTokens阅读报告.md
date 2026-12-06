@@ -39,7 +39,7 @@ $$
 第一步是对视觉编码器做 PGD 攻击。目标是在像素扰动受限的条件下，最大化干净图像与扰动图像的视觉特征差异。
 
 $$
-\hat{x}_{r+1}=\Pi_{\|\hat{x}-x\|_\infty\le k}\!\left(\hat{x}_r+\alpha\,\operatorname{sign}\!\left(\nabla_{\hat{x}_r}\mathcal{L}\big(F(\hat{x}_r),F(x)\big)\right)\right)
+\hat{x}_{r+1}=\Pi_{|\hat{x}-x|_\infty\le k} \left(\hat{x}_r+\alpha \cdot \text{sign}\left(\nabla_{\hat{x}_r}\mathcal{L}\big(F(\hat{x}_r),F(x)\big)\right)\right)
 $$
 
 > **公式解读：** Π 把新图像投影回半径 k 的扰动集合，保证攻击仍是小扰动；α 是步长。
@@ -56,7 +56,7 @@ $$
 第三步把连续不确定性图标准化并阈值化。论文把高于均值若干标准差的 token 标成 0，表示不可信；其余 token 标成 1。
 
 $$
-M=1-\frac{1}{2}\left[\operatorname{sign}\!\left(\frac{U-\mu_U}{\sigma_U}-\sigma_{\mathrm{th}}\right)+1\right],\qquad M\in\{0,1\}^{N}
+M=1-\frac{1}{2}\left[\text{sign}\left(\frac{U-\mu_U}{\sigma_U}-\sigma_{\text{th}}\right)+1\right],\qquad M\in\{0,1\}^{N}
 $$
 
 > **公式解读：** 当标准化不确定性超过阈值时，sign 项为 1，最终 M=0；否则 M=1。σ_th 决定屏蔽强度。\(\mu_U\)全部 token 的 U 的平均值\(\sigma_U\)全部 token 的 U 的标准差\(\sigma_\mathrm{th}\)阈值超参
@@ -64,7 +64,7 @@ $$
 第四步不删除输入 token，而是在视觉编码器中间层的 attention 输出上做 token-wise masking。残差连接仍保留原始表示，因此这是衰减不可靠增量，而不是彻底丢弃区域。
 
 $$
-\operatorname{Attention}(Q,K,V,M)=\left[\operatorname{Softmax}\!\left(\frac{QK^{\top}}{\sqrt{d'}}\right)V\right]\odot M
+\text{Attention}(Q,K,V,M)=\left[\text{Softmax}\left(\frac{QK^{\top}}{\sqrt{d'}}\right)V\right]\odot M
 $$
 
 > **公式解读：** M 在 token 维度乘到 attention 输出上。M_i=0 的不确定 token 无法通过该注意力分支继续放大，但残差仍可保留必要信息。
