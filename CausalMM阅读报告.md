@@ -27,14 +27,14 @@ VCD 视觉对比解码一类方法构造原图分支和噪声图分支，以 log
 论文的做法：固定输入和先验不变，只对注意力做反事实干预，对比干预前后的输出，相减得到视觉、语言注意力真实的因果效应。
 
 $$
-P_{\mathrm{effect},V}=\mathbb{E}\!\left[P(O\mid A_i,I,P_v)-P(O\mid \operatorname{do}(A_i=a_i),I,P_v)\right]
+P_{\text{effect},V}=\mathbb{E}\left[P(O\mid A_i,I,P_v)-P(O\mid \text{do}(A_i=a_i),I,P_v)\right]
 $$
 $$
-P_{\mathrm{effect},L}=\mathbb{E}\!\left[P(O\mid A_t,T_t,P_l)-P(O\mid \operatorname{do}(A_t=a_t),T_t,P_l)\right]
+P_{\text{effect},L}=\mathbb{E}\left[P(O\mid A_t,T_t,P_l)-P(O\mid \text{do}(A_t=a_t),T_t,P_l)\right]
 $$
 - $$P_{\mathrm{effect},V}/P_{\mathrm{effect},L}$$ ：视觉/语言注意力的**因果效应**（目标输出，代表注意力对输出的贡献大小）
 - $$\mathbb{E}[\cdot]$$：数学期望，对全部测试样本取平均
-- $$\operatorname{do}(\cdot)$$：因果do‑干预算子，**主动强制篡改注意力为反事实失效状态测**
+- $$\text{do}(\cdot)$$：因果do‑干预算子，**主动强制篡改注意力为反事实失效状态测**
 1. 视觉分支：锁住图像$$I$$、视觉先验$$P_v$$不变；一次用原生注意力，一次do把注意力强制改失效；概率相减，剔除干扰，得到视觉注意力真实贡献。
 2. 语言分支：锁住文本token、语言先验$$P_l$$不变；仅篡改语言注意力，做差得到语言注意力真实贡献。
    
