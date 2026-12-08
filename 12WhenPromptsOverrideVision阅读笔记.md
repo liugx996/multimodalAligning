@@ -1,5 +1,5 @@
 # When Prompts Override Vision 阅读笔记
-#(证明幻觉更多源于文本,给容易被文本诱导出错的样本加大训练权重的DPO)
+#(证明幻觉更多源于文本,给容易被文本诱导出错的样本加大训练权重的DPO（训练）)
 > **论文：** *When Prompts Override Vision: Prompt-Induced Hallucinations in LVLMs*  
 > **来源：** NeurIPS 2026  
 > **论文 / 代码：** [arXiv](https://arxiv.org/abs/2604.21911) ｜ [GitHub](https://github.com/pegah-kh/HalluScope)
