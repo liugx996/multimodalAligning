@@ -1,5 +1,5 @@
 # System-Mediated Attention Imbalances 阅读报告
-##（把token分成system图像问题三种，推理修改解码器注意力权重）
+## （把token分成system图像问题三种，推理修改解码器注意力权重）
 **System-Mediated Attention Imbalances Make Vision-Language Models Say Yes**  
 （系统提示介导的注意力失衡使视觉语言模型倾向回答“Yes”）
 
