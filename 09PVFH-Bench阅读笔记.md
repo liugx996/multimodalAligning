@@ -1,5 +1,5 @@
 # PVFH-Bench 阅读笔记
-（文本诱导相似物品，没有解决方法）
+## （文本诱导相似物品，没有解决方法）
 **PVFH-Bench: Benchmarking Premise-Induced Visual Fixation Hallucinations in Vision-Language Models**
 
 > 会议：EMNLP 2026 Main  
