@@ -93,7 +93,9 @@ $$\(\Delta<0\)$$ ：关掉这条路线，分数上升 → 该路线反对当前�
 
 $$
 \(G_{l,h}=\frac{\partial\ell}{\partial\widetilde O_{l,h}},\)
+$$
 
+$$
 \(\widehat\Delta^{\mathrm{vis}}_{l,h}
 =\left\langle G_{l,h},O^{\mathrm{vis}}_{l,h}\right\rangle,\quad
 \widehat\Delta^{\mathrm{txt}}_{l,h}
