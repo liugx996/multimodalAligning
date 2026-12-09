@@ -1,6 +1,6 @@
 # Causal Route Gating 阅读报告
 
-（文本诱导幻觉，解码时在各层注意力头做图文路线拆分与文本门控）
+## （文本诱导幻觉，解码时在各层注意力头做图文路线拆分与文本门控）
 **Mitigating Hallucinations in Large Vision-Language Models via Causal Route Gating**  
 （通过因果路线门控缓解大视觉语言模型幻觉）
 
