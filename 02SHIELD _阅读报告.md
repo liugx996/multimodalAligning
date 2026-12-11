@@ -38,7 +38,7 @@ SHIELD 的任务是在**推理阶段直接修正视觉编码器产生的视觉 t
 LVLM 生成图像朴素描述，分别得到文本、视觉表征；计算图文相似度得到权重，**残差增强与真实物体匹配的视觉 token**
 
 $$
-\mathbf{W}^{v}=\operatorname{norm}(\max_j \mathbf{M}_{i,j}),\qquad
+\mathbf{W}^{v}=\text{norm}(\max_j \mathbf{M}_{i,j}),\qquad
 {\mathbf{x}^{v}}^{\prime}=\mathbf{x}^{v}+\mathbf{x}^{v}\odot\mathbf{W}^{v}.
 $$
 
