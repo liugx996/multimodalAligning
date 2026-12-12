@@ -1,5 +1,5 @@
 # Self-Aug 阅读笔记
-
+## （推理时依据文本决定图像增强方法CD  动态做 token 截断）
 **Self-Aug: Query and Entropy Adaptive Decoding for Large Vision-Language Models**  
 （面向大视觉语言模型的查询与熵自适应解码）
 
@@ -7,7 +7,7 @@
 > **论文**：[OpenReview](https://openreview.net/forum?id=Z1zHgGGG3B) / [arXiv](https://arxiv.org/abs/2510.13315)  
 > **代码**：[GitHub](https://github.com/eunwooim/selfaug)
 
-**核心概括：** 视觉对比解码不是随便破坏一下图片就行。Self-Aug 先让 LVLM 根据问题，自己选择最能破坏当前问题语义的图像增强，再根据每一步输出分布的熵动态决定保留多少候选 token。前者解决“问题和增强不匹配”，后者解决“固定阈值看不出模型当前有多确定”。
+**核心概括：** 视觉对比解码不是随便破坏一下图片就行。Self-Aug 先让 LVLM 根据问题，自己选择最能破坏当前问题语义的图像增强，再根据每一步输出分布决定保留多少候选token。前者解决“问题和增强不匹配”，后者解决“固定阈值看不出模型当前有多确定”。
 
 ## 一、文章解决了什么下游任务？
 
@@ -29,7 +29,7 @@ VACoDe 虽然会自适应选增强，但要对每种增强分别前向计算，�
 
 Self‑Aug 包含输入、输出两层自适应：
 
-1. **SAS（输入侧）**：根据用户查询挑选合适的图像增强，构造针对性对比图，放大当前问题的视觉差异。
+1. **SAS（输入侧）**：根据用户查询挑选合适的图像增强，构造针对性对比图，放大当前问题的视觉差异。考察颜色 → 选【颜色反转】
 2. **SAT（输出侧）**：依据每一步 logit 分布的熵动态调整词表截断阈值；模型自信则收紧候选集，模型犹豫则放宽候选集，避免固定阈值误删正确 token。
 
 ## 四、本文具体怎么做？
@@ -64,7 +64,7 @@ H_{\mathrm{decay}}(p)=
 $$
 
 $$
-\beta_t^{\mathrm{SAT}}=H_{\mathrm{decay}}(\operatorname{softmax}(l))
+\beta_t^{\mathrm{SAT}}=H_{\mathrm{decay}}(\text{softmax}(l))
 $$
 
 
