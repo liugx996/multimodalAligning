@@ -27,7 +27,7 @@ $$
 P_{\mathrm{effect},V}=\mathbb{E}\left[P(O\mid A_i,I,P_v)-P(O\mid \text{do}(A_i=a_i),I,P_v)\right]
 $$
 
-$$\(\operatorname{do}(\cdot)\)$$ ：强制将注意力置为失效的反事实状态，语言分支同理
+do：强制将注意力置为失效的反事实状态，语言分支同理
    
 
 ## 四、本文具体怎么做？
