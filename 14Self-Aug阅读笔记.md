@@ -1,5 +1,5 @@
 # Self-Aug 阅读笔记
-## （推理时依据文本决定图像增强方法CD  动态做 token 截断）
+## （推理时依据文本决定图像增强方法CD 。动态做 token 截断）
 **Self-Aug: Query and Entropy Adaptive Decoding for Large Vision-Language Models**  
 （面向大视觉语言模型的查询与熵自适应解码）
 
