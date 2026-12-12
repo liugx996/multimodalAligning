@@ -1,5 +1,6 @@
 # Mechanisms of Prompt-Induced Hallucination in Vision–Language Models 阅读笔记
-（文本诱导数错数，处理幻觉注意力头）
+## （文本诱导数错数，处理幻觉注意力头）
+
 **Mechanisms of Prompt-Induced Hallucination in Vision–Language Models**
 
 > 会议：ACL 2026 Main  
