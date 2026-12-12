@@ -47,7 +47,9 @@
 
 对干预层，分别统计 system、image、text 三类模态的注意力总和 \(\alpha_m\)，即把同一模态下所有 token 的 post‑softmax 注意力权重累加，得到每个模态整体占有的注意力资源。
 
+$$
 \(\alpha_m=\sum_{i\in m}A_i,\quad m\in\{\mathrm{system},\mathrm{image},\mathrm{text}\}\)
+$$
 
 ### 第三步：清空指定模态注意力（system  零消融）
 
@@ -57,9 +59,11 @@
 
 把清空 system 后腾出来的注意力，按照**image 和 text 原本的占比**，分摊给这两个模态。
 
+$$
 \(\alpha'_r
 =\alpha_r+\alpha_s \cdot
 \frac{\alpha_r}{\sum_{r'\in R}\alpha_{r'}}\)
+$$
 
 比例重分配。
 
