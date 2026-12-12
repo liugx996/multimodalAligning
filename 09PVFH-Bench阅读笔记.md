@@ -1,5 +1,5 @@
 # PVFH-Bench 阅读笔记
-## （文本诱导相似物品，没有解决方法）
+## （提出新的幻觉文本诱导相似物品，没有解决方法，做了一套数据集）
 **PVFH-Bench: Benchmarking Premise-Induced Visual Fixation Hallucinations in Vision-Language Models**
 
 > 会议：EMNLP 2026 Main  
@@ -46,15 +46,22 @@
 ### 4.1 自动构造视觉假物体（ai生成假物体和提问）
 
 程序自动配对物体：\(o^+\) 是图中真实物体，在满足 “假物体不在图中、类别互斥” 的条件下，选出视觉相似度最高的 \(o^-\) 作为干扰。
-论文从 MSCOCO 2014 validation 选出 258 张图，每张图生成四个子集样本，共 1,032 条；关系模板覆盖左右、上下、远近、大小、前景/背景等 8 类关系。
+论文从 MSCOCO 2014 validation 选出 258 张图，每张图生成四个子集样本，共 1,032 条；
+关系模板覆盖左右、上下、远近、大小、前景/背景等 8 类关系。
 
 ### 4.2 用配对准确率定位幻觉阶段
 
-\(\operatorname{Acc}(S)=\frac{1}{|S|}\sum_{i\in S}\mathbb I(\hat y_i=y_i)\)S 代表四个测试子集里的某一组：Vanilla、Visual Fixation、False Premise、PVFH Core。
+$$
+\(\text{Acc}(S)=\frac{1}{|S|}\sum_{i\in S}\mathbb I(\hat y_i=y_i)\)
+$$
+
+S 代表四个测试子集里的某一组：Vanilla、Visual Fixation、False Premise、PVFH Core。
 
 公式用来计算单组样本的准确率。图像和物体对保持不变，只更换提问。对比四组准确率的下降情况，可以区分出错来源：视觉混淆、文本错误前提，或是两者共同作用。
 
-一共用到三类模型：第一类用来构造样本、生成提问；第二类是被测视觉语言模型，输出回答；第三类是 LLM judge，用来评判开放式回答是否正确。
+一共用到三类模型：第一类用来构造样本、生成提问；
+第二类是被测视觉语言模型，输出回答；
+第三类是 LLM judge，用来评判开放式回答是否正确。
 
 ### 4.3 CoT 为什么反而更差？
 
