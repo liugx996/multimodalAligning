@@ -33,34 +33,41 @@ PAVE 研究如何在不训练、不改模型权重、不修改最终 logits 的�
 
 ### 3.2 用 prefill 实时信息更新证据空间，给幻觉空间 “去重叠”
 
-用 prefill 视觉激活，按 prompt 相关性加权得到图像专属视觉基 \(V(x,q)\)，把它和提前离线得到的证据子空间基 E 拼在一起，再正交化，得到适配当前样本的证据空间 \(\widetilde E\)。
+用 prefill 视觉激活，按 prompt 相关性加权得到图像专属视觉基 \(V(x,q)\)，把它和提前离线得到的证据子空间基 E 拼在一起，再正交化，得到适配当前样本的证据空间 $$\(\widetilde E\)$$ 。
 
-\(\widetilde E=\operatorname{orth}([E;V(x,q)]).\)
+$$\(\widetilde E=\text{orth}([E;V(x,q)]).\)$$
 
-原始H与真实证据存在重叠，直接压制会误伤图像真实信息。 利用 \(I-P_{\widetilde E}\) 剔除幻觉方向中落在证据空间内的分量，再正交化得到 \(\widetilde H\)
+原始H与真实证据存在重叠，直接压制会误伤图像真实信息。 利用 $$\(I-P_{\widetilde E}\)$$ 剔除幻觉方向中落在证据空间内的分量，再正交化得到 $$\(\widetilde H\)$$
 
-\(\widetilde H=\operatorname{orth}\big((I-P_{\widetilde E})H\big).\)
 
-\(\widetilde H\)仅保留纯幻觉漂移；**先构造\(\widetilde E\)，再处理\(\widetilde H\)**，压制幻觉时不会抹除本图真实视觉证据。
+$$
+\(\widetilde H=\text{orth}\big((I-P_{\widetilde E})H\big).\)
+$$
+
+$$\(\widetilde H\)$$ 仅保留纯幻觉漂移；**先构造 $$\(\widetilde E\)$$ ，再处理 $$\(\widetilde H\)$$ **，压制幻觉时不会抹除本图真实视觉证据。
 
 
 ### 3.3 每个生成步分别决定干预强度
 
 对当前 hidden state (h_t)，分别测量它在证据空间和幻觉空间中的投影能量：
 
+$$
 \[
 \rho_E(h_t)=\frac{\|P_{\widetilde E}h_t\|}{\|h_t\|},\qquad
 \rho_H(h_t)=\frac{\|P_{\widetilde H}h_t\|}{\|h_t\|}.
 \]
+$$
 
 编辑形式可概括为：
 
+$$
 \[
 h'_t=h_t+g_E(t)P_{\widetilde E}h_t-g_H(t)P_{\widetilde H}h_t.
 \]
+$$
 
-\(P_{\widetilde E}h_t\) 是激活里属于视觉证据的部分；\(P_{\widetilde H}h_t\) 是激活里属于幻觉漂移的部分。
-视觉证据不足时增大 (g_E)，幻觉漂移升高时增大 (g_H)。每一个新 token动态调整干预力度。
+ $$\(P_{\widetilde E}h_t\)$$ 是激活里属于视觉证据的部分； $$\(P_{\widetilde H}h_t\)$$ 是激活里属于幻觉漂移的部分。
+视觉证据不足时增大 $$(g_E)$$ ，幻觉漂移升高时增大 $$(g_H)$$ 。每一个新 token动态调整干预力度。
 
 
 
