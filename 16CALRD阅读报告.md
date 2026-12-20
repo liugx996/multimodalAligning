@@ -67,8 +67,9 @@ $$
 
 若转折层看好的候选传到末尾被明显压制，则增大转折层 logit 的权重，与原生最终 logit 加权融合。每个生成 token 都重新计算转折层与权重，冻结主干模型，仅在输出 logit 上干预
 
+$$
 \(\phi' = (1-\lambda)\cdot \phi_{\text{final}} + \lambda\cdot \phi_{\text{trans}}\)
-
+$$
 
 ## 六、小结与局限
 
