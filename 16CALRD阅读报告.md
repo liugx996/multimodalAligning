@@ -38,7 +38,7 @@ OPERA 依赖注意力分数，还要回溯重生成，不仅开销巨大，也�
 复用模型 LM 头，对每一层同一生成位置的隐状态做投影，得到每层完整**词表分布**\(p_t^{(l)}\)**，也就是词表上全部候选词的概率。从中提取视觉正确答案、文本暗示错误答案的概率，通过**模态主导比 MDR**衡量该层偏向：
 
 $$
-z_t^{(l)}=W_{\mathrm{head}}h_t^{(l)},\qquad p_t^{(l)}=\operatorname{softmax}(z_t^{(l)}).
+z_t^{(l)}=W_{\mathrm{head}}h_t^{(l)},\qquad p_t^{(l)}=\text{softmax}(z_t^{(l)}).
 $$
 
  \(\text{MDR}=\log\frac{p(\text{视觉答案})}{p(\text{文本错误答案})}\)为两类答案概率的对数比；MDR＞0 偏向视觉答案，MDR＜0 偏向文本暗示。该过程依赖真值标签，用于离线机理分析，跟踪同一个待预测 token，随层数加深的偏好变化。
@@ -49,7 +49,7 @@ $$
 
 $$
 L_{\mathrm{trans}}=
-\arg\max_{l\in[L_{\mathrm{start}},N-1]}\operatorname{JSD}(p_t^{(l)},p_t^{(l+1)}).
+\arg\max_{l\in[L_{\mathrm{start}},N-1]}\text{JSD}(p_t^{(l)},p_t^{(l+1)}).
 $$
 
 (L_{start}) 由最大熵降确定，(N) 是模型总层数。JS散度比较的是两个完整分布；想判断变化的好坏，再用预先标注的视觉答案、文本错误答案计算 MDR 来判断。
