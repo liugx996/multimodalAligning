@@ -1,6 +1,6 @@
 # CALRD 阅读报告
 
-## （图文冲突场景下，跟踪模型逐层模态偏向，定位预测发生翻转的转折层，借助转折层信息校正最终 logits）
+## （图文冲突场景下，跟踪模型逐层模态偏向，定位预测发生翻转的转折层，层 logit+最终logits）
 
 **MLLMs Get It Right, Then Get It Wrong: Tracing and Correcting Late-Layer Textual Bias**
 
